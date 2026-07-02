@@ -6,7 +6,7 @@
 - `Translator$automatic_translate()` and `$at()` stop with "Please provide a 'translation_language'" when no translation language is set. Previously, in automatic mode without translation files, the missing language (`NULL`) was passed on to Google Translate, and a failure was reported as a credentials problem (#152).
 - `create_translation_file(type = "csv")` names its default output `translation_lang.csv`, so `Translator$new(translation_csvs_path = ...)` finds it. Previously it wrote `translate_lang.csv`, which `Translator` skipped, because it reads only files named `translation_*.csv`. A folder with no such files now fails with "No translation files found" instead of the misleading "Key translation is not the same in all files" (#137).
 - `create_translation_file()` reads keys by parsing the R script, so escape sequences in them are resolved as at runtime. Previously keys were copied from the source text, so `i18n$t("One \\& Two")` was written as `One \\& Two` and never matched the translated string. Each key is written once, so the generated file loads even when a key is used several times. Keys in comments and inside other strings are no longer picked up (#56).
-- `use_agents_md()` adds an `AGENTS.md` file with `shiny.i18n` guidance for AI coding agents for auto-translation.
+- `use_i18n_skill()` installs a `shiny-i18n` skill with `shiny.i18n` guidance for AI coding agents (Claude Code, Copilot, Codex) and adds a short pointer to it in `AGENTS.md`.
 
 # shiny.i18n 0.3.0
 
