@@ -58,6 +58,26 @@ describe("Translator", {
       expect_error(Translator$new(translation_csvs_path = getwd()))
     })
   })
+
+  it("should read CSV files in the encoding given by 'encoding_csv'", {
+    withr::with_tempdir({
+      writeLines(
+        iconv(c("en,pl", "Hello,Cześć"), from = "UTF-8", to = "CP1250"),
+        file.path(getwd(), "translation_pl.csv"),
+        useBytes = TRUE
+      )
+
+      i18n <- Translator$new(translation_csvs_path = getwd(), encoding_csv = "CP1250")
+      i18n$set_translation_language("pl")
+      expect_equal(enc2utf8(i18n$t("Hello")), "Cześć")
+
+      withr::with_locale(c(LC_CTYPE = "C"), {
+        i18n <- Translator$new(translation_csvs_path = getwd(), encoding_csv = "CP1250")
+      })
+      i18n$set_translation_language("pl")
+      expect_equal(enc2utf8(i18n$t("Hello")), "Cześć")
+    })
+  })
 })
 
 test_that("test Translator json", {

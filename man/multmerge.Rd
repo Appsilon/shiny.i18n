@@ -4,12 +4,14 @@
 \alias{multmerge}
 \title{Multiple Merge}
 \usage{
-multmerge(filenames, sep = ",")
+multmerge(filenames, sep = ",", encoding = "UTF-8")
 }
 \arguments{
 \item{filenames}{character vector with filenames}
 
 \item{sep}{fields separator}
+
+\item{encoding}{encoding of the files}
 }
 \value{
 data.frame with merged files
