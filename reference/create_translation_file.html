@@ -19,7 +19,7 @@ surrounded by i18n$t() tag in the script)."><!-- Google tag (gtag.js) --><script
 
     <a class="navbar-brand me-2" href="../index.html">shiny.i18n</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0.9004</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0.9005</small>
 
     <a href="https://shiny.tools/#shiny-i18n" class="external-link home"><i class="fa fa-lg fa-chevron-left"></i></a>
 
@@ -65,8 +65,9 @@ surrounded by <code>i18n$t()</code> tag in the script).</p>
 
 
 <dl><dt id="arg-path">path<a class="anchor" aria-label="anchor" href="#arg-path"></a></dt>
-<dd><p>character with path of the file that needs to be inspected for
-key translations</p></dd>
+<dd><p>character with path of the R script that needs to be inspected
+for key translations. The file must be valid R code: keys are read by parsing
+it, so R Markdown or Quarto documents are not supported.</p></dd>
 
 
 <dt id="arg-type">type<a class="anchor" aria-label="anchor" href="#arg-type"></a></dt>

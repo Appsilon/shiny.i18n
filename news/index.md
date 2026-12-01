@@ -33,6 +33,14 @@
   files now fails with “No translation files found” instead of the
   misleading “Key translation is not the same in all files”
   ([\#137](https://github.com/Appsilon/shiny.i18n/issues/137)).
+- [`create_translation_file()`](https://appsilon.github.io/shiny.i18n/reference/create_translation_file.md)
+  reads keys by parsing the R script, so escape sequences in them are
+  resolved as at runtime. Previously keys were copied from the source
+  text, so `i18n$t("One \\& Two")` was written as `One \\& Two` and
+  never matched the translated string. Each key is written once, so the
+  generated file loads even when a key is used several times. Keys in
+  comments and inside other strings are no longer picked up
+  ([\#56](https://github.com/Appsilon/shiny.i18n/issues/56)).
 
 ## shiny.i18n 0.3.0
 

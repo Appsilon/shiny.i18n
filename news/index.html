@@ -17,7 +17,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">shiny.i18n</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0.9004</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0.9005</small>
 
     <a href="https://shiny.tools/#shiny-i18n" class="external-link home"><i class="fa fa-lg fa-chevron-left"></i></a>
 
@@ -59,6 +59,8 @@
 <code>Translator$automatic_translate()</code> and <code>$at()</code> stop with “Please provide a ‘translation_language’” when no translation language is set. Previously, in automatic mode without translation files, the missing language (<code>NULL</code>) was passed on to Google Translate, and a failure was reported as a credentials problem (<a href="https://github.com/Appsilon/shiny.i18n/issues/152" class="external-link">#152</a>).</li>
 <li>
 <code>create_translation_file(type = "csv")</code> names its default output <code>translation_lang.csv</code>, so <code>Translator$new(translation_csvs_path = ...)</code> finds it. Previously it wrote <code>translate_lang.csv</code>, which <code>Translator</code> skipped, because it reads only files named <code>translation_*.csv</code>. A folder with no such files now fails with “No translation files found” instead of the misleading “Key translation is not the same in all files” (<a href="https://github.com/Appsilon/shiny.i18n/issues/137" class="external-link">#137</a>).</li>
+<li>
+<code><a href="../reference/create_translation_file.html">create_translation_file()</a></code> reads keys by parsing the R script, so escape sequences in them are resolved as at runtime. Previously keys were copied from the source text, so <code>i18n$t("One \\&amp; Two")</code> was written as <code>One \\&amp; Two</code> and never matched the translated string. Each key is written once, so the generated file loads even when a key is used several times. Keys in comments and inside other strings are no longer picked up (<a href="https://github.com/Appsilon/shiny.i18n/issues/56" class="external-link">#56</a>).</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.0" id="shinyi18n-030">shiny.i18n 0.3.0<a class="anchor" aria-label="anchor" href="#shinyi18n-030"></a></h2><p class="text-muted">CRAN release: 2023-01-16</p>

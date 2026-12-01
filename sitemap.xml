@@ -11,6 +11,7 @@
 <url><loc>https://appsilon.github.io/shiny.i18n/news/index.html</loc></url>
 <url><loc>https://appsilon.github.io/shiny.i18n/reference/Translator.html</loc></url>
 <url><loc>https://appsilon.github.io/shiny.i18n/reference/check_value_presence.html</loc></url>
+<url><loc>https://appsilon.github.io/shiny.i18n/reference/collect_translation_keys.html</loc></url>
 <url><loc>https://appsilon.github.io/shiny.i18n/reference/column_to_row.html</loc></url>
 <url><loc>https://appsilon.github.io/shiny.i18n/reference/create_translation_addin.html</loc></url>
 <url><loc>https://appsilon.github.io/shiny.i18n/reference/create_translation_file.html</loc></url>
@@ -22,6 +23,8 @@
 <url><loc>https://appsilon.github.io/shiny.i18n/reference/i18n_state.html</loc></url>
 <url><loc>https://appsilon.github.io/shiny.i18n/reference/index.html</loc></url>
 <url><loc>https://appsilon.github.io/shiny.i18n/reference/init_i18n.html</loc></url>
+<url><loc>https://appsilon.github.io/shiny.i18n/reference/is_handle.html</loc></url>
+<url><loc>https://appsilon.github.io/shiny.i18n/reference/is_translation_call.html</loc></url>
 <url><loc>https://appsilon.github.io/shiny.i18n/reference/load_local_config.html</loc></url>
 <url><loc>https://appsilon.github.io/shiny.i18n/reference/multmerge.html</loc></url>
 <url><loc>https://appsilon.github.io/shiny.i18n/reference/read_and_merge_csvs.html</loc></url>
