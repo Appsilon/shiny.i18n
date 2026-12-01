@@ -4,12 +4,14 @@
 \alias{read_and_merge_csvs}
 \title{Read and merge CSVs}
 \usage{
-read_and_merge_csvs(dir_path, sep = ",")
+read_and_merge_csvs(dir_path, sep = ",", encoding = "UTF-8")
 }
 \arguments{
 \item{dir_path}{character with path to directory with csv files}
 
 \item{sep}{fields separator}
+
+\item{encoding}{encoding of the files}
 }
 \value{
 data.frame with CSV files content
