@@ -60,23 +60,46 @@ describe("Translator", {
   })
 
   it("should read CSV files in the encoding given by 'encoding_csv'", {
-    withr::with_tempdir({
-      writeLines(
-        iconv(c("en,pl", "Hello,Cześć"), from = "UTF-8", to = "CP1250"),
-        file.path(getwd(), "translation_pl.csv"),
-        useBytes = TRUE
-      )
+    cases <- list(
+      list(encoding = "latin1", lang = "fr", hello = "Ça va", bye = "À bientôt"),
+      list(encoding = "CP1250", lang = "pl", hello = "Cześć", bye = "Do zobaczenia, żółw"),
+      list(encoding = "CP1251", lang = "ru", hello = "Привет", bye = "До свидания"),
+      list(encoding = "SHIFT_JIS", lang = "ja", hello = "こんにちは", bye = "さようなら"),
+      list(encoding = "UTF-16LE", lang = "de", hello = "Grüß dich", bye = "Tschüß")
+    )
+    # Locales that can't represent the characters must not lose them (#69).
+    locales <- c(Sys.getlocale("LC_CTYPE"), "C")
 
-      i18n <- Translator$new(translation_csvs_path = getwd(), encoding_csv = "CP1250")
-      i18n$set_translation_language("pl")
-      expect_equal(enc2utf8(i18n$t("Hello")), "Cześć")
+    for (case in cases) {
+      withr::with_tempdir({
+        content <- paste0(
+          "en,", case$lang, "\n",
+          "Hello,", case$hello, "\n",
+          "Bye,\"", case$bye, "\"\n"
+        )
+        writeBin(
+          iconv(content, from = "UTF-8", to = case$encoding, toRaw = TRUE)[[1]],
+          file.path(getwd(), paste0("translation_", case$lang, ".csv"))
+        )
 
-      withr::with_locale(c(LC_CTYPE = "C"), {
-        i18n <- Translator$new(translation_csvs_path = getwd(), encoding_csv = "CP1250")
+        for (locale in locales) {
+          withr::with_locale(c(LC_CTYPE = locale), {
+            i18n <- Translator$new(
+              translation_csvs_path = getwd(),
+              encoding_csv = case$encoding
+            )
+          })
+          i18n$set_translation_language(case$lang)
+          label <- paste(case$encoding, "in locale", locale)
+          expect_equal(i18n$get_languages(), c("en", case$lang), label = label)
+          expect_equal(
+            enc2utf8(i18n$t(c("Hello", "Bye"))),
+            c(case$hello, case$bye),
+            label = label
+          )
+        }
       })
-      i18n$set_translation_language("pl")
-      expect_equal(enc2utf8(i18n$t("Hello")), "Cześć")
-    })
+    }
   })
 })
 
