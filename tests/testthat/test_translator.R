@@ -63,7 +63,7 @@ describe("Translator", {
     cases <- list(
       list(encoding = "latin1", lang = "fr", hello = "Ça va", bye = "À bientôt"),
       list(encoding = "CP1250", lang = "pl", hello = "Cześć", bye = "Do zobaczenia, żółw"),
-      list(encoding = "CP1251", lang = "ru", hello = "Привет", bye = "До свидания"),
+      list(encoding = "CP1251", lang = "uk", hello = "Привіт", bye = "Побачимося, ґанок і їжак"),
       list(encoding = "SHIFT_JIS", lang = "ja", hello = "こんにちは", bye = "さようなら"),
       list(encoding = "UTF-16LE", lang = "de", hello = "Grüß dich", bye = "Tschüß")
     )
