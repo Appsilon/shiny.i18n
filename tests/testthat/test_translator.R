@@ -120,3 +120,22 @@ test_that("keys are matched exactly and NA passes through unchanged", {
     )
   })
 })
+
+test_that("t works with subclasses that override translate(keyword, session)", {
+  # Arrange
+  OldTranslator <- R6::R6Class( # nolint: object_name_linter
+    "OldTranslator",
+    inherit = Translator,
+    public = list(
+      translate = function(keyword, session = shiny::getDefaultReactiveDomain()) {
+        super$translate(keyword, session)
+      }
+    )
+  )
+  i18n <- OldTranslator$new(translation_json_path = "data/translation.json")
+  i18n$set_translation_language("pl")
+  # Act
+  translation <- i18n$t("Hello Shiny!")
+  # Assert
+  expect_equal(translation, "Witaj Shiny!")
+})

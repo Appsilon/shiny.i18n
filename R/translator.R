@@ -119,7 +119,13 @@ Translator <- R6Class( #nolint
     #' @param session Shiny server session (default: current reactive domain)
     #' @param js logical; see \code{translate}
     t = function(keyword, session = shiny::getDefaultReactiveDomain(), js = TRUE) {
-      self$translate(keyword, session, js)
+      # Pass js only when given, so subclasses overriding
+      # translate(keyword, session) keep working
+      if (missing(js)) {
+        self$translate(keyword, session)
+      } else {
+        self$translate(keyword, session, js = js)
+      }
     },
     #' @description
     #' Specify language of translation. It must exist in 'languages' field.
