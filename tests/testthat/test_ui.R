@@ -75,3 +75,21 @@ test_that("update_lang changes the selected language in session$userData$shiny.i
     expect_equal(session$userData$shiny.i18n$lang(), "pl")
   })
 })
+
+test_that("t wraps translations in a span after usei18n unless js = FALSE", {
+  # Arrange
+  i18n <- Translator$new(translation_json_path = "data/translation.json")
+  i18n$set_translation_language("pl")
+  usei18n(i18n)
+  # Act
+  wrapped <- i18n$t("Hello Shiny!")
+  plain <- i18n$t("Hello Shiny!", js = FALSE)
+  button <- shiny::actionButton("go", "Go", title = i18n$t("Hello Shiny!", js = FALSE))
+  # Assert
+  expect_equal(
+    as.character(wrapped),
+    "<span class=\"i18n\" data-key=\"Hello Shiny!\">Witaj Shiny!</span>"
+  )
+  expect_equal(plain, "Witaj Shiny!")
+  expect_equal(button$attribs$title, "Witaj Shiny!")
+})

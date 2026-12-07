@@ -15,6 +15,8 @@ ui <- fluidPage(
     selected = i18n$get_key_translation()
   ),
   h1(i18n$t("Hello Shiny!")),
+  # Attributes can't hold the span that usei18n() wraps translations in.
+  actionButton("greet", "OK", title = i18n$t("Hello Shiny!", js = FALSE)),
   p(id = "description", i18n$t("This is a description.")),
   textOutput("server_text"),
   textOutput("i18n_state")

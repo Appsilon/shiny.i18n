@@ -93,7 +93,12 @@ Translator <- R6Class( #nolint
     #' @param keyword character or vector of characters with a word or
     #' expression to translate
     #' @param session Shiny server session (default: current reactive domain)
-    translate = function(keyword, session = shiny::getDefaultReactiveDomain()) {
+    #' @param js logical; used only after \code{usei18n()} and outside a
+    #' Shiny session. If \code{TRUE}, the translation is wrapped in a
+    #' \code{span} so the browser can change its language. Set it to
+    #' \code{FALSE} to get plain text where HTML can't go, e.g. a \code{title}
+    #' attribute. Plain text stays in the initial language.
+    translate = function(keyword, session = shiny::getDefaultReactiveDomain(), js = TRUE) {
       if (!is.null(session)) {
         translation_language <- if (!is.null(session$userData$shiny.i18n$lang)) {
           session$userData$shiny.i18n$lang()
@@ -101,8 +106,10 @@ Translator <- R6Class( #nolint
           private$translation_language
         }
         private$raw_translate(keyword, translation_language)
-      } else {
+      } else if (isTRUE(js)) {
         private$try_js_translate(keyword, private$raw_translate(keyword))
+      } else {
+        private$raw_translate(keyword)
       }
     },
     #' @description
@@ -110,8 +117,15 @@ Translator <- R6Class( #nolint
     #' @param keyword character or vector of characters with a word or
     #' expression to translate
     #' @param session Shiny server session (default: current reactive domain)
-    t = function(keyword, session = shiny::getDefaultReactiveDomain()) {
-      self$translate(keyword, session)
+    #' @param js logical; see \code{translate}
+    t = function(keyword, session = shiny::getDefaultReactiveDomain(), js = TRUE) {
+      # Pass js only when given, so subclasses overriding
+      # translate(keyword, session) keep working
+      if (missing(js)) {
+        self$translate(keyword, session)
+      } else {
+        self$translate(keyword, session, js = js)
+      }
     },
     #' @description
     #' Specify language of translation. It must exist in 'languages' field.

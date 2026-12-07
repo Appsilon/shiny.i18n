@@ -137,7 +137,11 @@ Get current target translation language
 \subsection{Method \code{translate()}}{
 Translates 'keyword' to language specified by 'set_translation_language'
 \subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Translator$translate(keyword, session = shiny::getDefaultReactiveDomain())}\if{html}{\out{</div>}}
+\if{html}{\out{<div class="r">}}\preformatted{Translator$translate(
+  keyword,
+  session = shiny::getDefaultReactiveDomain(),
+  js = TRUE
+)}\if{html}{\out{</div>}}
 }
 
 \subsection{Arguments}{
@@ -147,6 +151,12 @@ Translates 'keyword' to language specified by 'set_translation_language'
 expression to translate}
 
 \item{\code{session}}{Shiny server session (default: current reactive domain)}
+
+\item{\code{js}}{logical; used only after \code{usei18n()} and outside a
+Shiny session. If \code{TRUE}, the translation is wrapped in a
+\code{span} so the browser can change its language. Set it to
+\code{FALSE} to get plain text where HTML can't go, e.g. a \code{title}
+attribute. Plain text stays in the initial language.}
 }
 \if{html}{\out{</div>}}
 }
@@ -157,7 +167,7 @@ expression to translate}
 \subsection{Method \code{t()}}{
 Wrapper to \code{translate} method.
 \subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Translator$t(keyword, session = shiny::getDefaultReactiveDomain())}\if{html}{\out{</div>}}
+\if{html}{\out{<div class="r">}}\preformatted{Translator$t(keyword, session = shiny::getDefaultReactiveDomain(), js = TRUE)}\if{html}{\out{</div>}}
 }
 
 \subsection{Arguments}{
@@ -167,6 +177,8 @@ Wrapper to \code{translate} method.
 expression to translate}
 
 \item{\code{session}}{Shiny server session (default: current reactive domain)}
+
+\item{\code{js}}{logical; see \code{translate}}
 }
 \if{html}{\out{</div>}}
 }

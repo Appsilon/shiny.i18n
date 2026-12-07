@@ -37,3 +37,14 @@ test('switching back to the key language restores the original text', async ({ p
   await expect(page.locator('#server_text')).toHaveText('Translated on the server');
   await shiny.expectNoErrors();
 });
+
+test('js = FALSE gives a plain-text attribute that keeps its initial language', async ({ page, shiny }) => {
+  const button = page.locator('#greet');
+  await expect(button).toHaveAttribute('title', 'Hello Shiny!');
+
+  await shiny.selectOption('selected_language', 'pl');
+  await expect(page.locator('h1')).toHaveText('Witaj Shiny!');
+  // Plain text has no span for shiny-i18n.js to retranslate.
+  await expect(button).toHaveAttribute('title', 'Hello Shiny!');
+  await shiny.expectNoErrors();
+});
