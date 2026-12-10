@@ -112,6 +112,39 @@ test_that("use_i18n_skill does nothing when the agent prompt is cancelled", {
 
 })
 
+test_that("use_i18n_skill installs nothing when the custom path is left empty", {
+
+  # Arrange
+  withr::local_dir(withr::local_tempdir())
+  testthat::local_mocked_bindings(menu = function(...) 4)
+
+  # Act
+  use_i18n_skill()
+
+  # Assert
+  expect_length(list.files(all.files = TRUE, no.. = TRUE), 0)
+
+})
+
+test_that("use_i18n_skill installs to a custom absolute path outside the project", {
+
+  # Arrange
+  withr::local_dir(withr::local_tempdir())
+  custom_dir <- file.path(withr::local_tempdir(), "nested", "skills")
+  testthat::local_mocked_bindings(
+    menu = function(...) 4,
+    custom_skill_dir = function() custom_dir
+  )
+
+  # Act
+  use_i18n_skill()
+
+  # Assert
+  expect_true(file.exists(file.path(custom_dir, "shiny-i18n", "SKILL.md")))
+  expect_equal(list.files(all.files = TRUE, no.. = TRUE), "AGENTS.md")
+
+})
+
 test_that("detect_skill_dirs only reports directories that already exist", {
 
   # Arrange

@@ -18,6 +18,26 @@ detect_skill_dirs <- function() {
 }
 
 #' @noRd
+ask <- function(question) {
+  !interactive() || menu(c("Yes", "No"), title = question) == 1
+}
+
+#' @noRd
+custom_skill_dir <- function() {
+  path <- trimws(readline("Path to the skills directory: "))
+
+  if (!nzchar(path)) {
+    return(NULL)
+  }
+
+  if (!dir.exists(path) && !ask(paste0(path, " does not exist. Create it?"))) {
+    return(NULL)
+  }
+
+  path
+}
+
+#' @noRd
 prompt_skill_dirs <- function() {
   skill_dirs <- skill_dir_options()
 
@@ -25,9 +45,10 @@ prompt_skill_dirs <- function() {
     choices = c(
       "Claude Code (.claude/skills)",
       "Copilot / Codex (.agents/skills)",
-      "Both"
+      "Both",
+      "Custom path"
     ),
-    title = "No .claude or .agents directory detected. Which agent(s) do you use?"
+    title = "Where should the shiny-i18n skill be installed?"
   )
 
   if (choice == 0) {
@@ -38,7 +59,8 @@ prompt_skill_dirs <- function() {
     choice,
     skill_dirs["claude"],
     skill_dirs["agents"],
-    skill_dirs
+    skill_dirs,
+    custom_skill_dir()
   )
 }
 
@@ -53,11 +75,9 @@ install_skill_files <- function(skill_dirs) {
   )
 
   invisible(lapply(skill_dirs, function(skill_dir) {
-    dest_dir <- file.path(
-      getwd(),
-      skill_dir,
-      "shiny-i18n"
-    )
+    dest_dir <- file.path(skill_dir, "shiny-i18n")
+
+    dest <- file.path(dest_dir, "SKILL.md")
 
     dir.create(
       dest_dir,
@@ -65,11 +85,19 @@ install_skill_files <- function(skill_dirs) {
       showWarnings = FALSE
     )
 
+    if (file.exists(dest)) {
+      if (!ask(paste0("A shiny-i18n skill already exists in ", skill_dir, ". Overwrite it?"))) {
+        message("Kept the existing shiny-i18n skill in ", skill_dir)
+        return(NULL)
+      }
+    }
+
     file.copy(
       skill_template,
-      file.path(dest_dir, "SKILL.md"),
+      dest,
       overwrite = TRUE
     )
+    message("shiny-i18n skill added to: ", skill_dir)
   }))
 }
 
@@ -113,7 +141,9 @@ update_agents_md <- function() {
 use_i18n_skill <- function() {
   detected <- detect_skill_dirs()
 
-  if (length(detected) == 0) {
+  message("Agent folders found: ", if (length(detected)) toString(dirname(detected)) else "none")
+
+  if (interactive() || length(detected) == 0) {
     detected <- prompt_skill_dirs()
 
     if (is.null(detected)) {
@@ -124,12 +154,10 @@ use_i18n_skill <- function() {
 
   install_skill_files(detected)
 
-  message(
-    "shiny-i18n skill added to: ",
-    paste(detected, collapse = ", ")
-  )
-
-  update_agents_md()
+  if (ask("Create or append AGENTS.md with a pointer to the shiny-i18n skill?")) {
+    update_agents_md()
+    message("AGENTS.md now points to the shiny-i18n skill.")
+  }
 
   invisible(NULL)
 }
