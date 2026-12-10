@@ -161,7 +161,7 @@ test_that("install_skill_files stops when the skill cannot be written", {
   withr::local_dir(withr::local_tempdir())
   writeLines("", "blocker")
 
-  # Act & Assert
+  # Act and assert
   suppressWarnings(
     expect_error(install_skill_files("blocker/skills"), "Could not write")
   )
