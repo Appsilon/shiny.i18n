@@ -126,22 +126,59 @@ test_that("use_i18n_skill installs nothing when the custom path is left empty", 
 
 })
 
-test_that("use_i18n_skill installs to a custom absolute path outside the project", {
+test_that("use_i18n_skill installs to a custom path inside the project", {
 
   # Arrange
   withr::local_dir(withr::local_tempdir())
-  custom_dir <- file.path(withr::local_tempdir(), "nested", "skills")
   testthat::local_mocked_bindings(
     menu = function(...) 4,
-    custom_skill_dir = function() custom_dir
+    custom_skill_dir = function() "tools/skills"
   )
 
   # Act
   use_i18n_skill()
 
   # Assert
-  expect_true(file.exists(file.path(custom_dir, "shiny-i18n", "SKILL.md")))
-  expect_equal(list.files(all.files = TRUE, no.. = TRUE), "AGENTS.md")
+  expect_true(file.exists("tools/skills/shiny-i18n/SKILL.md"))
+
+})
+
+test_that("is_inside_project accepts only relative paths that stay in the project", {
+
+  expect_true(is_inside_project("tools/skills"))
+  expect_true(is_inside_project(".cursor/skills"))
+  expect_false(is_inside_project("/tmp/skills"))
+  expect_false(is_inside_project("~/skills"))
+  expect_false(is_inside_project("C:/skills"))
+  expect_false(is_inside_project("../skills"))
+  expect_false(is_inside_project("tools/../../skills"))
+
+})
+
+test_that("install_skill_files stops when the skill cannot be written", {
+
+  # Arrange
+  withr::local_dir(withr::local_tempdir())
+  writeLines("", "blocker")
+
+  # Act & Assert
+  suppressWarnings(
+    expect_error(install_skill_files("blocker/skills"), "Could not write")
+  )
+
+})
+
+test_that("update_agents_md adds the pointer when AGENTS.md only mentions shiny-i18n.js", {
+
+  # Arrange
+  withr::local_dir(withr::local_tempdir())
+  writeLines("Load `shiny-i18n.js` in the UI.", "AGENTS.md")
+
+  # Act
+  update_agents_md()
+
+  # Assert
+  expect_true(any(grepl("`shiny-i18n` skill", readLines("AGENTS.md"), fixed = TRUE)))
 
 })
 

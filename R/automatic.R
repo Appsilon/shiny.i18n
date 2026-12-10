@@ -23,10 +23,23 @@ ask <- function(question) {
 }
 
 #' @noRd
+is_inside_project <- function(path) {
+  is_absolute <- grepl("^([/\\\\~]|[A-Za-z]:)", path)
+  goes_up <- ".." %in% strsplit(path, "[/\\\\]")[[1]]
+
+  !is_absolute && !goes_up
+}
+
+#' @noRd
 custom_skill_dir <- function() {
-  path <- trimws(readline("Path to the skills directory: "))
+  path <- trimws(readline("Path to the skills directory, relative to the project: "))
 
   if (!nzchar(path)) {
+    return(NULL)
+  }
+
+  if (!is_inside_project(path)) {
+    message("The path must be relative and stay inside the project, so agents can find the skill.")
     return(NULL)
   }
 
@@ -92,11 +105,10 @@ install_skill_files <- function(skill_dirs) {
       }
     }
 
-    file.copy(
-      skill_template,
-      dest,
-      overwrite = TRUE
-    )
+    if (!file.copy(skill_template, dest, overwrite = TRUE)) {
+      stop("Could not write ", dest, call. = FALSE)
+    }
+
     message("shiny-i18n skill added to: ", skill_dir)
   }))
 }
@@ -116,7 +128,7 @@ update_agents_md <- function() {
   if (!file.exists(dest)) {
     writeLines(c("# AGENTS.md", "", pointer), dest)
   } else if (
-    !any(grepl("shiny-i18n", readLines(dest, warn = FALSE), fixed = TRUE))
+    !any(grepl("`shiny-i18n` skill", readLines(dest, warn = FALSE), fixed = TRUE))
   ) {
     write(
       c("", pointer),

@@ -89,6 +89,8 @@ Append a new row to **every** `translation_*.csv` file with the source-language 
 
 Use [IETF BCP 47](https://www.iana.org/assignments/language-subtag-registry) language tags (e.g. `en`, `de`, `fr`, `pt-BR`). The code used in the file must match the code passed to `i18n$set_translation_language()` in the app.
 
+In CSV files, R replaces `-` in the column header with `.`, so a `pt-BR` column is loaded as `pt.BR`. Pass `pt.BR` to `i18n$set_translation_language()` for CSV translations, or use a JSON file to keep `pt-BR`.
+
 ## Loading translations in the app
 
 ```r
