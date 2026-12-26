@@ -80,8 +80,9 @@ translation files. Files must have "translation_" prefix, for example:
 \item{\code{translation_json_path}}{character with path to JSON translation file.
 See more in  Details.}
 
-\item{\code{translation_csv_config}}{character with path to configuration file for
-csv option.}
+\item{\code{translation_csv_config}}{character with path to YAML configuration file
+for csv option (supporting \code{cultural_date_format},
+\code{cultural_bignumer_mark}, and \code{cultural_punctuation_mark}).}
 
 \item{\code{separator_csv}}{separator of CSV values (default ",")}
 

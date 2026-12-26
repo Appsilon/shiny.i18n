@@ -58,10 +58,13 @@ You can find some basic examples in `examples` folder:
 
 Currently **shiny.i18n** supports two translation formats:
 
--   **csv** - where each translation is in separate file `translation_<LANGUAGE-CODE>.csv` containing two columns: key translation, language to which it needs to be translated. Example of `translation_pl.csv` for Polish language you may find here: `inst/examples/data/translation_pl.csv`. You load the data by passing the path to folder containing all the csv files:
+-   **csv** - where each translation is in separate file `translation_<LANGUAGE-CODE>.csv` containing two columns: key translation, language to which it needs to be translated. Example of `translation_pl.csv` for Polish language you may find here: `inst/examples/data/translation_pl.csv`. You load the data by passing the path to folder containing all the csv files, and optionally a YAML configuration file (for options such as `cultural_date_format`) via `translation_csv_config`:
 
 ```r
-Translator$new(translation_csvs_path = "...")
+Translator$new(
+  translation_csvs_path = "...",
+  translation_csv_config = "config.yaml" # optional
+)
 ```
 
 -   **json** - single json file `translation.json` with mandatory fields: `"languages"` with list of all language codes and `"translation"` with list of dictionaries assigning each translation to a language code. Example of such a json file for Polish language you may find here: `inst/examples/data/translation.json`. You load the data by passing the path to json file.

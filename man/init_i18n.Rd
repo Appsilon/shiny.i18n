@@ -18,8 +18,9 @@ translation files. See more in  Details.}
 \item{translation_json_path}{character with path to JSON translation file.
 See more in  Details.}
 
-\item{translation_csv_config}{character with path to configuration file for
-csv option.}
+\item{translation_csv_config}{character with path to YAML configuration file
+for csv option (supporting \code{cultural_date_format},
+\code{cultural_bignumer_mark}, and \code{cultural_punctuation_mark}).}
 
 \item{automatic}{logical flag, indicating if i18n should use an automatic
 translation API.}
