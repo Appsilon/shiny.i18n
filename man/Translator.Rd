@@ -66,7 +66,8 @@ Initialize the Translator with data
   translation_json_path = NULL,
   translation_csv_config = NULL,
   separator_csv = ",",
-  automatic = FALSE
+  automatic = FALSE,
+  encoding_csv = "UTF-8"
 )}\if{html}{\out{</div>}}
 }
 
@@ -87,6 +88,10 @@ csv option.}
 
 \item{\code{automatic}}{logical flag, indicating if i18n should use an automatic
 translation API.}
+
+\item{\code{encoding_csv}}{encoding of CSV files (default "UTF-8"), for example
+"latin1". See the \code{fileEncoding} argument of
+\code{\link[utils]{read.csv}}.}
 }
 \if{html}{\out{</div>}}
 }

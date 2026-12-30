@@ -52,13 +52,17 @@ Translator <- R6Class( #nolint
     #' @param translation_json_path character with path to JSON translation file.
     #' See more in  Details.
     #' @param separator_csv separator of CSV values (default ",")
+    #' @param encoding_csv encoding of CSV files (default "UTF-8"), for example
+    #' "latin1". See the \code{fileEncoding} argument of
+    #' \code{\link[utils]{read.csv}}.
     #' @param automatic logical flag, indicating if i18n should use an automatic
     #' translation API.
     initialize = function(translation_csvs_path = NULL,
                           translation_json_path = NULL,
                           translation_csv_config = NULL,
                           separator_csv = ",",
-                          automatic = FALSE) {
+                          automatic = FALSE,
+                          encoding_csv = "UTF-8") {
       private$options <- .translator_options
       if (!is.null(translation_csvs_path) && !is.null(translation_json_path))
         stop(paste("Arguments 'translation_csvs_path' and",
@@ -66,7 +70,8 @@ Translator <- R6Class( #nolint
       else if (!is.null(translation_csvs_path))
         private$read_csv(translation_csvs_path,
                          translation_csv_config,
-                         separator_csv)
+                         separator_csv,
+                         encoding_csv)
       else if (!is.null(translation_json_path))
         private$read_json(translation_json_path)
       else
@@ -226,12 +231,13 @@ Translator <- R6Class( #nolint
     },
     read_csv = function(translation_path,
                         translation_csv_config,
-                        separator = ",") {
+                        separator = ",",
+                        encoding = "UTF-8") {
       private$mode <- "csv"
       local_config <- load_local_config(translation_csv_config)
       private$options <- modifyList(private$options, local_config)
 
-      tmp_translation <- read_and_merge_csvs(translation_path, separator)
+      tmp_translation <- read_and_merge_csvs(translation_path, separator, encoding)
       private$languages <- as.vector(colnames(tmp_translation))
       private$key_translation <- private$languages[1]
       private$translations <- column_to_row(tmp_translation,
