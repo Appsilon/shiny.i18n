@@ -6,7 +6,7 @@ folder.
 ## Usage
 
 ``` r
-read_and_merge_csvs(dir_path, sep = ",")
+read_and_merge_csvs(dir_path, sep = ",", encoding = "UTF-8")
 ```
 
 ## Arguments
@@ -18,6 +18,10 @@ read_and_merge_csvs(dir_path, sep = ",")
 - sep:
 
   fields separator
+
+- encoding:
+
+  encoding of the files
 
 ## Value
 

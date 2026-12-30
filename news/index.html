@@ -17,7 +17,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">shiny.i18n</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0.9005</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0.9006</small>
 
     <a href="https://shiny.tools/#shiny-i18n" class="external-link home"><i class="fa fa-lg fa-chevron-left"></i></a>
 
@@ -50,6 +50,8 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="shinyi18n-development-version">shiny.i18n (development version)<a class="anchor" aria-label="anchor" href="#shinyi18n-development-version"></a></h2>
 <ul><li>
+<code>Translator$new()</code> gains an <code>encoding_csv</code> argument to read translation CSV files in encodings other than UTF-8, e.g. <code>encoding_csv = "latin1"</code>. Previously CSV files were always read as UTF-8 (<a href="https://github.com/Appsilon/shiny.i18n/issues/69" class="external-link">#69</a>).</li>
+<li>
 <code><a href="../reference/usei18n.html">usei18n()</a></code> sets the initial language on the <code>i18n-state</code> element, and language changes made with <code><a href="../reference/update_lang.html">update_lang()</a></code> are now reported to the server as <code>input[["i18n-state"]]</code>. Previously the input was never set, and each language change logged a JavaScript error in recent Shiny versions.</li>
 <li>
 <code>Translator$t()</code> matches keys exactly. Previously a unique prefix of a key was translated as that key (e.g. <code>NA_character_</code> was translated as <code>"NASO"</code>), and <code>NA</code> returned one value per dictionary row. <code>NA</code> now passes through unchanged, without a warning (<a href="https://github.com/Appsilon/shiny.i18n/issues/139" class="external-link">#139</a>).</li>

@@ -6,7 +6,7 @@ https://www.r-bloggers.com/merging-multiple-data-files-into-one-data-frame/
 ## Usage
 
 ``` r
-multmerge(filenames, sep = ",")
+multmerge(filenames, sep = ",", encoding = "UTF-8")
 ```
 
 ## Arguments
@@ -18,6 +18,10 @@ multmerge(filenames, sep = ",")
 - sep:
 
   fields separator
+
+- encoding:
+
+  encoding of the files
 
 ## Value
 

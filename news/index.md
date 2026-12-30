@@ -2,6 +2,10 @@
 
 ## shiny.i18n (development version)
 
+- `Translator$new()` gains an `encoding_csv` argument to read
+  translation CSV files in encodings other than UTF-8,
+  e.g. `encoding_csv = "latin1"`. Previously CSV files were always read
+  as UTF-8 ([\#69](https://github.com/Appsilon/shiny.i18n/issues/69)).
 - [`usei18n()`](https://appsilon.github.io/shiny.i18n/reference/usei18n.md)
   sets the initial language on the `i18n-state` element, and language
   changes made with

@@ -56,7 +56,8 @@ Initialize the Translator with data
       translation_json_path = NULL,
       translation_csv_config = NULL,
       separator_csv = ",",
-      automatic = FALSE
+      automatic = FALSE,
+      encoding_csv = "UTF-8"
     )
 
 #### Arguments
@@ -83,6 +84,12 @@ Initialize the Translator with data
 
   logical flag, indicating if i18n should use an automatic translation
   API.
+
+- `encoding_csv`:
+
+  encoding of CSV files (default "UTF-8"), for example "latin1". See the
+  `fileEncoding` argument of
+  [`read.csv`](https://rdrr.io/r/utils/read.table.html).
 
 ------------------------------------------------------------------------
 

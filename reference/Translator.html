@@ -19,7 +19,7 @@ Translator R6 Class"><!-- Google tag (gtag.js) --><script async src="https://www
 
     <a class="navbar-brand me-2" href="../index.html">shiny.i18n</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0.9005</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0.9006</small>
 
     <a href="https://shiny.tools/#shiny-i18n" class="external-link home"><i class="fa fa-lg fa-chevron-left"></i></a>
 
@@ -92,7 +92,8 @@ Find details in method descriptions below.</p>
 <span>  translation_json_path <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  translation_csv_config <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  separator_csv <span class="op">=</span> <span class="st">","</span>,</span>
-<span>  automatic <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  automatic <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  encoding_csv <span class="op">=</span> <span class="st">"UTF-8"</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
 
@@ -121,6 +122,12 @@ csv option.</p></dd>
 <dt><code>automatic</code></dt>
 <dd><p>logical flag, indicating if i18n should use an automatic
 translation API.</p></dd>
+
+
+<dt><code>encoding_csv</code></dt>
+<dd><p>encoding of CSV files (default "UTF-8"), for example
+"latin1". See the <code>fileEncoding</code> argument of
+<code><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></code>.</p></dd>
 
 
 </dl><p></p></div>
