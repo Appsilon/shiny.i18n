@@ -5,14 +5,21 @@
 #'
 #' @param filenames character vector with filenames
 #' @param sep fields separator
+#' @param encoding encoding of the files
 #'
 #' @return data.frame with merged files
 #' @importFrom utils read.csv
 #' @keywords internal
-multmerge <- function(filenames, sep = ",") {
+multmerge <- function(filenames, sep = ",", encoding = "UTF-8") {
   datalist <- lapply(
     filenames,
     function(x) {
+      if (!identical(encoding, "UTF-8")) {
+        # Decode to UTF-8 before parsing, so characters that the current locale
+        # can't represent are not lost.
+        lines <- readLines(file(x, encoding = encoding), warn = FALSE)
+        return(read.csv(text = lines, sep = sep, header = TRUE, encoding = "UTF-8"))
+      }
       read.csv(
         file = x,
         sep = sep,
@@ -88,17 +95,18 @@ check_value_presence <- function(val, vect, warn_msg = "") {
 #'
 #' @param dir_path character with path to directory with csv files
 #' @param sep fields separator
+#' @param encoding encoding of the files
 #'
 #' @return data.frame with CSV files content
 #' @keywords internal
-read_and_merge_csvs <- function(dir_path, sep = ",") {
+read_and_merge_csvs <- function(dir_path, sep = ",", encoding = "UTF-8") {
   all_files <- list.files(dir_path, pattern = "translation_.*[.]csv", full.names = TRUE)
   if (length(all_files) == 0)
     stop(sprintf(
       "No translation files found in '%s'. CSV files must be named 'translation_<language>.csv'.",
       dir_path
     ))
-  multmerge(all_files, sep)
+  multmerge(all_files, sep, encoding)
 }
 
 #' Load Local YAML Config
