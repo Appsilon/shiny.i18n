@@ -48,6 +48,42 @@ test_that("read_and_merge_csvs explains that a folder has no translation files",
 })
 
 test_that("test load_local_config", {
-  expect_warning(load_local_config(NULL),
-                 "You didn't specify config translation yaml")
+  expect_no_warning(
+    expect_message(
+      res_null <- load_local_config(NULL),
+      "You didn't specify config translation yaml"
+    )
+  )
+  expect_equal(res_null, list())
+
+  expect_warning(
+    res_missing <- load_local_config("nonexistent_config.yaml"),
+    "does not exist"
+  )
+  expect_equal(res_missing, list())
+
+  withr::with_tempdir({
+    cfg_path <- file.path(getwd(), "config.yaml")
+    writeLines(
+      c(
+        "cultural_date_format: \"%d-%m-%Y\"",
+        "cultural_bignumer_mark: \" \"",
+        "cultural_punctuation_mark: \",\""
+      ),
+      cfg_path
+    )
+    expect_no_warning(
+      expect_no_message(
+        cfg <- load_local_config(cfg_path)
+      )
+    )
+    expect_equal(
+      cfg,
+      list(
+        cultural_date_format = "%d-%m-%Y",
+        cultural_bignumer_mark = " ",
+        cultural_punctuation_mark = ","
+      )
+    )
+  })
 })

@@ -117,16 +117,24 @@ read_and_merge_csvs <- function(dir_path, sep = ",", encoding = "UTF-8") {
 #' @import yaml
 #' @keywords internal
 load_local_config <- function(yaml_config_path) {
-  if (!is.null(yaml_config_path) && file.exists(yaml_config_path)) {
-    local_config <- yaml::yaml.load_file(yaml_config_path)
-  } else {
-    warning(
+  if (is.null(yaml_config_path)) {
+    message(
       paste0(
         "You didn't specify config translation yaml file. ",
         "Default settings are used."
       )
     )
-    local_config <- list()
+    return(list())
   }
-  local_config
+  if (!file.exists(yaml_config_path)) {
+    warning(
+      sprintf(
+        "Config translation yaml file '%s' does not exist. Default settings are used.",
+        yaml_config_path
+      )
+    )
+    return(list())
+  }
+  local_config <- yaml::yaml.load_file(yaml_config_path)
+  if (is.null(local_config)) list() else local_config
 }

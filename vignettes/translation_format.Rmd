@@ -94,8 +94,35 @@ You can load CSV files by passing path to folder containing them as `translation
 i18n <- Translator$new(translation_csvs_path = "translation_data/")
 ```
 
-If you want to set extra options (like : "cultural_date_format", etc.) just create
-simple *yaml* file and pass it as `translation_csv_config` argument to `Translator`.
+When `translation_csv_config` is omitted, `Translator` emits an informational message and uses default settings.
+
+### Configuration file
+
+Unlike JSON files, which store optional settings alongside translations, CSV translations accept optional configuration through a separate YAML file passed to `translation_csv_config`.
+
+Create a YAML file such as `config.yaml`:
+
+```yaml
+cultural_date_format: "%d-%m-%Y"
+cultural_bignumer_mark: " "
+cultural_punctuation_mark: ","
+```
+
+The supported fields match the optional JSON parameters:
+
+- `cultural_date_format`: date format string passed to `format()` by `i18n$parse_date()`.
+- `cultural_bignumer_mark`: big-number separator mark stored in translator options (`parse_number()` is not yet implemented).
+- `cultural_punctuation_mark`: decimal or punctuation mark stored in translator options (`parse_number()` is not yet implemented).
+
+Pass the path to the YAML file as `translation_csv_config` when creating the `Translator` (or calling `init_i18n()`):
+
+```{r echo = T, include = T, eval = FALSE}
+i18n <- Translator$new(
+  translation_csvs_path = "translation_data/",
+  translation_csv_config = "config.yaml"
+)
+i18n$parse_date("2023-05-01")
+```
 
 ## Addin
 

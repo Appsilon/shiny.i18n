@@ -101,6 +101,32 @@ describe("Translator", {
       })
     }
   })
+
+  it("should emit a message instead of a warning when csv config is not specified", {
+    expect_no_warning(
+      expect_message(
+        Translator$new(translation_csvs_path = "data"),
+        "You didn't specify config translation yaml"
+      )
+    )
+  })
+
+  it("should load csv configuration from yaml file when specified", {
+    data_dir <- normalizePath("data")
+    withr::with_tempdir({
+      cfg_path <- file.path(getwd(), "config.yaml")
+      writeLines('cultural_date_format: "%d-%m-%Y"', cfg_path)
+      expect_no_warning(
+        expect_no_message(
+          i18n_cfg <- Translator$new(
+            translation_csvs_path = data_dir,
+            translation_csv_config = cfg_path
+          )
+        )
+      )
+      expect_equal(i18n_cfg$parse_date("2023-05-01"), "01-05-2023")
+    })
+  })
 })
 
 test_that("test Translator json", {
